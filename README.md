@@ -1,4 +1,4 @@
-# AllPuffs - Vape Shop Payment & Rewards System
+# FogSmoke - Vape Shop Payment & Rewards System
 
 Complete solution for vape retailers to accept reliable bank payments and run customer rewards programs. Designed to solve the critical problem of credit card processor restrictions on vape transactions.
 
@@ -21,7 +21,7 @@ Complete solution for vape retailers to accept reliable bank payments and run cu
 
 ## 📦 What's Included
 
-### 1. **Customer-Facing Web App** (`allpuffs-demo.html`)
+### 1. **Customer-Facing Web App** (`fogsmoke-demo.html`)
 Complete responsive shopping experience:
 - **Mandatory age verification** (21+ gate)
 - Shopping cart with products
@@ -30,7 +30,7 @@ Complete responsive shopping experience:
 - Account creation with incentives
 - Mobile & desktop optimized
 
-### 2. **POS Checkout Display** (`allpuffs-pos.html`)
+### 2. **POS Checkout Display** (`fogsmoke-pos.html`)
 In-store terminal interface:
 - Large, touch-friendly buttons
 - Customer lookup by phone
@@ -63,7 +63,7 @@ In-store terminal interface:
 - Points badge on user icon
 
 ### Store Branding
-- **AllPuffs** branding throughout
+- **FogSmoke** branding throughout
 - Customizable logo, colors, name
 - Professional Lightspeed-inspired design
 - Clean, trustworthy aesthetic
@@ -168,7 +168,7 @@ Recommended analytics:
 
 ## 🎯 Business Value
 
-### For AllPuffs
+### For FogSmoke
 - ✅ Eliminate card processor issues
 - ✅ Increase transaction success rate
 - ✅ Build customer loyalty
@@ -187,7 +187,7 @@ Recommended analytics:
 ## 🚦 Getting Started
 
 ### For Customers
-1. Visit AllPuffs website
+1. Visit FogSmoke website
 2. Complete age verification (21+)
 3. Browse products
 4. Create account (earn 100 points)
@@ -232,8 +232,8 @@ Recommended analytics:
 Change in HTML:
 ```javascript
 const STORE = {
-  id: 'allpuffs',
-  name: 'AllPuffs',  // Your store name
+  id: 'fogsmoke',
+  name: 'FogSmoke',  // Your store name
   address: '123 Main St',  // Your address
   signupBonusPoints: 100,  // Signup reward
   purchaseBonusPoints: 10  // Per-purchase points
@@ -355,9 +355,9 @@ To deploy for real use:
 
 ## 📄 Files Included
 
-- `allpuffs-demo.html` - Customer web app (responsive)
-- `allpuffs-pos.html` - POS checkout display (tablet)
-- `README-ALLPUFFS.md` - This documentation
+- `fogsmoke-demo.html` - Customer web app (responsive)
+- `fogsmoke-pos.html` - POS checkout display (tablet)
+- `README-FOGSMOKE.md` - This documentation
 
 ## 🎯 Ready to Deploy
 

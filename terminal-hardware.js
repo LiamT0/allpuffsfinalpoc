@@ -1,5 +1,5 @@
 /**
- * AllPuffs Terminal Hardware Integration
+ * FogSmoke Terminal Hardware Integration
  * 
  * This file provides templates for integrating with card reader hardware.
  * Replace the demo functions with actual SDK calls for your device.
@@ -11,12 +11,12 @@
 
 const TERMINAL_CONFIG = {
   // Terminal identification
-  terminalId: 'ALLPUFFS_001',
+  terminalId: 'FOGSMOKE_001',
   merchantId: 'YOUR_MERCHANT_ID',
   storeId: 'STORE_001',
   
   // API endpoints
-  apiBase: 'https://api.allpuffs.com',
+  apiBase: 'https://api.fogsmoke.com',
   
   // Hardware settings
   cardReader: {
@@ -203,7 +203,7 @@ class TerminalHardware {
     const lines = [];
     
     // Header
-    lines.push({ text: 'ALL PUFFS', align: 'center', size: 'large', bold: true });
+    lines.push({ text: 'FOGSMOKE', align: 'center', size: 'large', bold: true });
     lines.push({ text: 'Vape & Smoke Shop', align: 'center' });
     lines.push({ text: '123 Main St', align: 'center' });
     lines.push({ text: '(555) 123-4567', align: 'center' });
@@ -235,7 +235,7 @@ class TerminalHardware {
     
     // Footer
     lines.push({ text: 'Thank you!', align: 'center', size: 'large', bold: true });
-    lines.push({ text: 'allpuffs.com', align: 'center' });
+    lines.push({ text: 'fogsmoke.com', align: 'center' });
     lines.push({ type: 'feed', lines: 3 });
     
     return lines;

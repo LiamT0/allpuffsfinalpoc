@@ -3,8 +3,8 @@
     // ============================================================================
     
     const STORE = {
-      id: 'allpuffs',
-      name: 'AllPuffs',
+      id: 'fogsmoke',
+      name: 'FogSmoke',
       address: '123 Main St',
       signupBonusPoints: 100,
       purchaseBonusPoints: 10
@@ -63,12 +63,12 @@
     }
 
     function loadUser() {
-      const data = localStorage.getItem('allpuffsUser');
+      const data = localStorage.getItem('fogsmokeUser');
       return data ? JSON.parse(data) : null;
     }
 
     function saveUser(user) {
-      localStorage.setItem('allpuffsUser', JSON.stringify(user));
+      localStorage.setItem('fogsmokeUser', JSON.stringify(user));
       appState.currentUser = user;
     }
 
