@@ -1,4 +1,4 @@
-# AllPuffs Card Terminal Display
+# FogSmoke Card Terminal Display
 
 Pure terminal screen for card reader hardware integration.
 
@@ -43,7 +43,7 @@ The logo SVG is on **lines 258-270** in `card-terminal.html`.
 Replace the SVG with an `<img>` tag:
 
 ```html
-<img src="your-allpuffs-logo.png" class="logo-p" alt="AllPuffs">
+<img src="your-fogsmoke-logo.png" class="logo-p" alt="FogSmoke">
 ```
 
 **Option 2: Use Your Exact SVG**
@@ -57,7 +57,7 @@ Just use the text logo:
 
 ```html
 <!-- Delete the SVG, just use text -->
-<div class="brand-text">ALL PUFFS</div>
+<div class="brand-text">FOGSMOKE</div>
 ```
 
 ## Logo Location in Code

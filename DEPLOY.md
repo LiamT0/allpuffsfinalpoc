@@ -15,7 +15,7 @@
 git init
 git add .
 git commit -m "Initial commit"
-git remote add origin https://github.com/yourusername/allpuffs.git
+git remote add origin https://github.com/yourusername/fogsmoke.git
 git push -u origin main
 ```
 
@@ -53,7 +53,7 @@ netlify deploy --prod
 
 1. Go to **Site settings** → **Domain management**
 2. Click **Add custom domain**
-3. Enter your domain (e.g., `allpuffs.com`)
+3. Enter your domain (e.g., `fogsmoke.com`)
 4. Follow DNS configuration instructions
 
 ### Environment Variables
@@ -270,7 +270,7 @@ Run Lighthouse audit:
 
 ## ✨ You're Live!
 
-Your AllPuffs site is now deployed at:
+Your FogSmoke site is now deployed at:
 `https://your-site-name.netlify.app`
 
 Next steps:

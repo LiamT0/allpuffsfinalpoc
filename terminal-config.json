@@ -1,5 +1,5 @@
 {
-  "name": "AllPuffs Terminal",
+  "name": "FogSmoke Terminal",
   "version": "1.0.0",
   "display": {
     "width": 480,
@@ -26,7 +26,7 @@
   },
   "network": {
     "requireConnection": true,
-    "apiEndpoint": "https://api.allpuffs.com",
+    "apiEndpoint": "https://api.fogsmoke.com",
     "timeout": 30000
   },
   "payment": {

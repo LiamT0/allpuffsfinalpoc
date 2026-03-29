@@ -21,7 +21,7 @@ const PRODUCTS = [
         <div class="pos-header">
           <div class="store-info">
             <div class="store-logo">💨</div>
-            <div class="store-name">AllPuffs</div>
+            <div class="store-name">FogSmoke</div>
           </div>
           <div class="pos-status">
             <div class="status-dot"></div>

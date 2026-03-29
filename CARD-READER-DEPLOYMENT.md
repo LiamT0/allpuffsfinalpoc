@@ -1,6 +1,6 @@
 # Card Reader Deployment Guide
 
-Complete guide for deploying AllPuffs terminal to card reader hardware.
+Complete guide for deploying FogSmoke terminal to card reader hardware.
 
 ---
 
@@ -40,15 +40,15 @@ Settings → Developer Options → Enable USB Debugging
 adb connect <device-ip>
 
 # Push files
-adb push allpuffs-payment-system /sdcard/AllPuffs/
+adb push fogsmoke-payment-system /sdcard/FogSmoke/
 
 # Install as kiosk app
-adb shell am start -n com.android.chrome --es "url" "file:///sdcard/AllPuffs/card-terminal.html"
+adb shell am start -n com.android.chrome --es "url" "file:///sdcard/FogSmoke/card-terminal.html"
 ```
 
 3. **Set as Kiosk:**
 - Install **Kiosk Browser** from Play Store
-- Point to: `file:///sdcard/AllPuffs/card-terminal.html`
+- Point to: `file:///sdcard/FogSmoke/card-terminal.html`
 - Enable fullscreen + auto-start
 
 ---
@@ -68,27 +68,27 @@ ssh root@<terminal-ip>
 2. **Install Files:**
 ```bash
 # Create app directory
-mkdir -p /opt/allpuffs/
+mkdir -p /opt/fogsmoke/
 
 # Copy files
-scp -r allpuffs-payment-system/* root@<terminal-ip>:/opt/allpuffs/
+scp -r fogsmoke-payment-system/* root@<terminal-ip>:/opt/fogsmoke/
 
 # Set permissions
-chmod +x /opt/allpuffs/card-terminal.html
+chmod +x /opt/fogsmoke/card-terminal.html
 ```
 
 3. **Configure Boot:**
 ```bash
 # Create startup script
-cat > /etc/init.d/allpuffs << 'EOF'
+cat > /etc/init.d/fogsmoke << 'EOF'
 #!/bin/sh
 chromium-browser --kiosk --disable-pinch \
   --overscroll-history-navigation=0 \
-  file:///opt/allpuffs/card-terminal.html
+  file:///opt/fogsmoke/card-terminal.html
 EOF
 
-chmod +x /etc/init.d/allpuffs
-update-rc.d allpuffs defaults
+chmod +x /etc/init.d/fogsmoke
+update-rc.d fogsmoke defaults
 ```
 
 ---
@@ -109,7 +109,7 @@ netlify deploy --prod --dir=.
 2. **Configure Terminal:**
 ```
 Terminal Settings → App URL
-Enter: https://terminal.allpuffs.com/card-terminal.html
+Enter: https://terminal.fogsmoke.com/card-terminal.html
 ```
 
 3. **Enable Kiosk Mode:**
@@ -225,8 +225,8 @@ function printReceipt(transaction) {
   const printer = TerminalSDK.getPrinter();
   
   printer.print([
-    { type: 'image', data: 'allpuffs-logo.png', align: 'center' },
-    { type: 'text', data: 'ALL PUFFS', size: 'large', align: 'center' },
+    { type: 'image', data: 'fogsmoke-logo.png', align: 'center' },
+    { type: 'text', data: 'FOGSMOKE', size: 'large', align: 'center' },
     { type: 'text', data: 'Vape & Smoke Shop', align: 'center' },
     { type: 'line' },
     { type: 'text', data: `Amount: $${transaction.amount}` },
@@ -279,7 +279,7 @@ Response: { newBalance }
 Create `terminal-api.js`:
 
 ```javascript
-const API_BASE = 'https://api.allpuffs.com';
+const API_BASE = 'https://api.fogsmoke.com';
 
 class TerminalAPI {
   static async lookupCustomer(phone) {
@@ -329,7 +329,7 @@ adb install chrome.apk
 
 2. **Create Launcher:**
 ```bash
-# Create /sdcard/allpuffs-launcher.html
+# Create /sdcard/fogsmoke-launcher.html
 cat > launcher.html << 'EOF'
 <!DOCTYPE html>
 <html>
@@ -355,13 +355,13 @@ EOF
 
 // Launch web view
 TLV_TREE_NODE appNode;
-GTL_Convert_DumpTlvTree(appNode, "/mnt/storage/allpuffs/card-terminal.html");
+GTL_Convert_DumpTlvTree(appNode, "/mnt/storage/fogsmoke/card-terminal.html");
 ```
 
 2. **Package as Telium App:**
 ```bash
 # Use Ingenico SDK tools
-ingenico-package --input card-terminal.html --output AllPuffs.sgn
+ingenico-package --input card-terminal.html --output FogSmoke.sgn
 ```
 
 ### **Verifone VX520**
@@ -369,10 +369,10 @@ ingenico-package --input card-terminal.html --output AllPuffs.sgn
 1. **Use Verix SDK:**
 ```bash
 # Compile for Verix OS
-verix-compiler card-terminal.html -o allpuffs.vxo
+verix-compiler card-terminal.html -o fogsmoke.vxo
 
 # Deploy via VeriFone Central
-verifone-deploy --app allpuffs.vxo --terminal <terminal-id>
+verifone-deploy --app fogsmoke.vxo --terminal <terminal-id>
 ```
 
 ### **Clover Mini/Flex**
@@ -432,10 +432,10 @@ Before deployment:
 2. **Network Test:**
 ```bash
 # Check API connectivity
-curl https://api.allpuffs.com/health
+curl https://api.fogsmoke.com/health
 
 # Test payment processing
-curl -X POST https://api.allpuffs.com/api/test/payment
+curl -X POST https://api.fogsmoke.com/api/test/payment
 ```
 
 3. **Full Transaction Flow:**
